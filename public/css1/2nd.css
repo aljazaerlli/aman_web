@@ -1,0 +1,48 @@
+.bar1 {
+    z-index: 100;
+    box-shadow: 2px 2px 8px rgba(0,0,0,.1);
+    background-color: #fff;
+    height: 4.5rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Ensure elements are spaced evenly */
+    align-items: center; /* Vertically center elements */
+}
+
+.bar1_info {
+    display: grid;
+    grid-template-columns: auto 3fr; 
+    align-items: center;
+    width: 55rem;
+    max-width: 30%;
+}
+
+.bar1_info .BUTTON {
+    color: #44a4a5;
+    background-color: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    font-size: .875rem;
+    font-weight: 600;
+    font-family: SF Pro Display, sans-serif;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0.25rem;
+    transition-property: all;
+    transition-duration: .2s;
+    padding: 5px 10px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.logo_aman img {
+    max-width: 30%; /* Ensure the logo doesn't exceed the width of the container */
+    height: auto; 
+    margin-top: 8px; /* Maintain aspect ratio */
+}
+
+.bar1_links {
+    display: flex;
+    gap: 10px; /* Add some space between the buttons */
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #F1F0ED;
+            color: #286155;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #286155;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        .appointment-details {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        img {
+            max-width: 7%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<img src="{{ asset('images/ligo.png') }}" alt="Aman Therapy Logo">
+
+    <h1>Dear {{ $mailData['expertName'] }},</h1>
+
+    <p>You have a new booked appointment</p>
+
+    <div class="appointment-details">
+        <p><strong>Details of Your Appointment:</strong></p>
+
+        <p><strong>Time & Date:</strong> {{ $mailData['time'] }}, {{ $mailData['date'] }}</p>
+        <p><strong>With Patient:</strong> {{ $mailData['name'] }}</p>
+        <p><strong>Where:</strong> 1 Post Office, Damascus</p>
+        <p><strong>Contact:</strong> +963-978025459</p>
+    </div>
+</body>
+</html>

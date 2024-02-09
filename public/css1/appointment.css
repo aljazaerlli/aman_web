@@ -1,0 +1,11 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'ro';
+ }
+ body {
+    font-family: Tajawal;
+    background: #F1F0ED;
+    color: rgb(86, 145, 104);
+ }

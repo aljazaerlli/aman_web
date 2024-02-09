@@ -1,0 +1,61 @@
+.footer {
+    background-color: #F1F0ED;
+    padding: 80px 20px;
+    color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: flex-start;
+    position: relative; /* Add position relative to .footer */
+}
+
+.footer h2 {
+    color: #286155;
+}
+
+.social-media,
+.quick-links,
+.connect-amman,
+.copyright {
+    width: 100%;
+    max-width: 300px;
+}
+
+.logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%; /* Adjusted width for .logos */
+}
+
+.logos img {
+    margin: 10px;
+    max-width: 40px;
+}
+
+.footer a {
+    text-decoration: none;
+    color: #286155;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Centering the copyright text */
+.copyright {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 100%;
+}
+.logo-footer img{
+    width: 40px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 160%);
+    cursor: pointer;
+}
