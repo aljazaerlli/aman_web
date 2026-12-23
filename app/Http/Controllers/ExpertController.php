@@ -7,6 +7,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use App\Http\Requests\StoreExpertRequest;
+use App\Http\Requests\UpdateExpertRequest;
 
 class ExpertController extends Controller
 {
@@ -32,54 +37,41 @@ class ExpertController extends Controller
      */
     public function store(Request $request)
     {
-      // $rules = [
-//     'name' => 'required|string|max:255',
-//     'email' => 'required|email|unique:experts,email',
-//     'password' => 'required|min:6',
-//     'years_of_experience' => 'required|integer',
-//     'education' => 'required|string',
-//     'rate' => 'required|numeric',
-//     'specialization' => 'required|string',
-//     'speaks' => 'required|string',
-//     'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-// ];
-    
-        // Validate the request
-        $this->validateExpert($request);
-    
-        // Handle file upload
-        if ($request->hasFile('image')) {
-            // Generate a unique filename
-            $originalName = $request->file('image')->getClientOriginalName();
-            $extension = $request->file('image')->getClientOriginalExtension();
-            $imageName = hash('sha256', time() . $originalName) . '.' . $extension;
-        
-            // Move the file to the public/expimages directory with the custom filename
-            $request->file('image')->move(public_path('expimages'), $imageName);
-        
-            // Save the image path with the custom filename in the database
-            $imagePath = 'expimages/' . $imageName;
-        } else {
-            // Set a default image path or handle the case where no image is uploaded
-            $imagePath = 'expimages/default.jpg';
-        }
-        // Create a new expert using the Expert model
-        $expert = new Expert([
-            'name' => $request->input('name'),
-            'email' => $request->input('email'),
-            'password' => bcrypt($request->input('password')),
-            'years_of_experience' => $request->input('years_of_experience'),
-            'education' => $request->input('education'),
-            'rate' => $request->input('rate'),
-            'specialization' => explode(',', $request->input('specialization')),
-            'speaks' => $request->input('speaks'),
-            'image' => $imagePath, // Store the path to the uploaded image
-        ]);
-    
-        // Save the expert to the 'experts' table
-        $expert->save();
-    
-        // Redirect back with a success message
+      // Use Form Request for validation
+      if ($request instanceof StoreExpertRequest) {
+          $data = $request->validated();
+      } else {
+          $data = $this->validateExpert($request);
+      }
+        // Persist using transaction
+        DB::transaction(function () use ($data, $request) {
+            // Handle image upload using Storage
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $filename = hash('sha256', time() . $image->getClientOriginalName()) . '.' . $image->getClientOriginalExtension();
+                $path = $image->storeAs('expimages', $filename, 'public');
+            } else {
+                $path = 'expimages/default.jpg';
+            }
+
+            $expertData = [
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => Hash::make($data['password']),
+                'years_of_experience' => $data['years_of_experience'],
+                'education' => $data['education'],
+                'rate' => $data['rate'],
+                'about_me' => $request->input('about_me'),
+                'specialization' => $data['specialization'],
+                'speaks' => $data['speaks'],
+                'image' => $path,
+            ];
+
+            Expert::create($expertData);
+        });
+
+
+
         return redirect()->back()->with('message', 'Expert added successfully');
     }
 
@@ -106,29 +98,43 @@ class ExpertController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this->validateUpdate($request, $id);
+        // Use Form Request when possible
+        if ($request instanceof UpdateExpertRequest) {
+            $data = $request->validated();
+        } else {
+            $data = $this->validateUpdate($request, $id);
+        }
 
-        // Find the expert by ID
-        $expert = Expert::find($id);
-    
-        // Handle image upload
-        $imageName = $this->handleImageUpload($request, $expert->image);
-    
-        // Handle password update
-        $expertPassword = $this->handlePasswordUpdate($request, $expert->password);
-    
-        // Update the expert data with the new values
-        $expert->update([
-            'name' => $request->input('name'),
-            'email' => $request->input('email'),
-            'password' => $expertPassword,
-            'years_of_experience' => $request->input('years_of_experience'),
-            'education' => $request->input('education'),
-            'rate' => $request->input('rate'),
-            'specialization' => explode(',', $request->input('specialization')),
-            'speaks' => $request->input('speaks'),
-            'image' => $imageName,
-        ]);
+        $expert = Expert::findOrFail($id);
+
+        DB::transaction(function () use ($data, $request, $expert) {
+            // Handle image upload
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $filename = hash('sha256', time() . $image->getClientOriginalName()) . '.' . $image->getClientOriginalExtension();
+                $path = $image->storeAs('expimages', $filename, 'public');
+            } else {
+                $path = $expert->getRawOriginal('image');
+            }
+
+            $expertPassword = $expert->password;
+            if (!empty($data['password'])) {
+                $expertPassword = Hash::make($data['password']);
+            }
+
+            $expert->update([
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => $expertPassword,
+                'years_of_experience' => $data['years_of_experience'],
+                'education' => $data['education'],
+                'rate' => $data['rate'],
+                'about_me' => $request->input('about_me'),
+                'specialization' => $data['specialization'],
+                'speaks' => $data['speaks'],
+                'image' => $path,
+            ]);
+        });
 
         return redirect()->route('Expert.index')->with('message', 'Expert updated successfully');
     
@@ -139,8 +145,35 @@ class ExpertController extends Controller
      */
     public function destroy(string $id)
     {
-            abort(401);
-    }
+        if(auth()->user()->id == $id){
+            abort(401, 'Unauthorized action.');
+       }
+       $user = Expert::find($id);
+
+       if ($user) {
+           // Construct the correct image path
+           $imagePath = public_path($user->getRawOriginal('image'));
+   
+           // Log the image path to debug
+           \Log::info('Image path: ' . $imagePath);
+   
+           // Delete the user
+           $userDelete = $user->delete();
+   
+           // Check if user deletion was successful
+           if ($userDelete) {
+               // Ensure the image path is not null and the file exists before attempting to delete
+               if (!empty($user->getRawOriginal('image')) && file_exists($imagePath)) {
+                   unlink($imagePath);
+               } else {
+                   \Log::warning('File does not exist: ' . $imagePath);
+               }
+           }
+       }
+   
+       // Redirect back with a success message
+       return redirect()->back()->with('message', 'Expert deleted successfully');
+   }
     private function validateExpert(Request $request)
     {
         return $this->validate($request, [

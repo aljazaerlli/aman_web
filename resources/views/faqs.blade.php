@@ -1,109 +1,68 @@
 @extends('frontend.home.main_site')
-@section('title', 'Faqs')
+@section('title', 'Frequently asked questions')
 
 @section('cssfile')
-<link rel="stylesheet" href="/css1/faqs.css">
-        <link rel="stylesheet" href="/css1/footer.css">
-        @endsection    
+    <link rel="stylesheet" href="{{ asset('css/pages/faqs.css') }}">
+@endsection
 
-        @section('jsfile')
-   
-        <script src="{{ asset('/app.js') }}" defer></script>
-        @endsection  
+@section('content')
+<div class="am-container faq">
 
-        @section('content')
-        <section>
-            <h2 class="title">Frequently asked questions</h2>
-            <div class="faq">
-                <div class="question">
-                    <h3>Why Aman?</h3>
-                    <svg width="15" height="10" viewBox="0 0 42 25">
-                        <path d="M3 3L21 21L39 3" stroke="black" stroke-width="7" stroke-linecap="round" />
-                    </svg>
-                </div>
-                <div class="answer">
-                    <p>"At Aman, we're more than just a platform – we're a team deeply passionate about mental health. Our mission is to bring compassionate, affordable mental health care to Arabic speakers everywhere. We understand that everyone's journey is unique, and we're here to connect you with caring, bilingual therapists. Your well-being is at the heart of what we do, ensuring a secure and confidential space for you to thrive."</p>
-                </div>
+    <header class="faq-side">
+        <h1>Frequently asked questions</h1>
+        <p class="lead">Short answers about therapy and how Aman works.</p>
+    </header>
+
+    {{-- Native accordion: works with keyboard and screen readers, no script needed --}}
+    <div class="faq-list">
+        <details class="faq-item" open>
+            <summary>Why Aman?</summary>
+            <div class="faq-answer">
+                <p>At Aman, we are more than a platform. We are a team that cares deeply about mental health. Our mission is to bring compassionate, affordable mental health care to Arabic speakers everywhere.</p>
+                <p>Everyone's journey is unique, and we are here to connect you with caring, bilingual therapists in a secure and confidential space.</p>
             </div>
-            <div class="faq">
-                <div class="question">
-                    <h3>what can i expect from therapy?</h3>
-                    <svg width="15" height="10" viewBox="0 0 42 25">
-                        <path d="M3 3L21 21L39 3" stroke="black" stroke-width="7" stroke-linecap="round" />
-                    </svg>
-                </div>
-                <div class="answer">
-                    <p>Counseling or therapy is a professional relationship between a certified therapist and you. In life, it can be difficult to see beyond our own limitations. Counseling provides an outside perspective and helps you to find solutions to improve your daily life from an unbiased, non-judgmental, and professional perspective. </p>
-                </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>What can I expect from therapy?</summary>
+            <div class="faq-answer">
+                <p>Counseling or therapy is a professional relationship between you and a certified therapist. In life, it can be difficult to see beyond our own limitations.</p>
+                <p>Counseling gives you an outside perspective and helps you find solutions to improve your daily life, in an unbiased, non-judgmental and professional way.</p>
             </div>
-            <div class="faq">
-                <div class="question">
-                    <h3>Do i need therapy or consulting?</h3>
-                    <svg width="15" height="10" viewBox="0 0 42 25">
-                        <path d="M3 3L21 21L39 3" stroke="black" stroke-width="7" stroke-linecap="round" />
-                    </svg>
-                </div>
-                <div class="answer">
-                    <p>Anyone can benefit from therapy or counseling. Think of it as a tool-kit for life. Whether you struggle managing relationships, moods like anxiety, or difficult situations when life gets stressful, therapy and counseling can help you learn about what you’re feeling, why you’re feeling it, and how to navigate through it. </p>
-                </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Do I need therapy or counseling?</summary>
+            <div class="faq-answer">
+                <p>Anyone can benefit from therapy or counseling. Think of it as a tool kit for life.</p>
+                <p>Whether you struggle with relationships, with moods like anxiety, or with difficult situations when life gets stressful, therapy can help you understand what you are feeling, why you are feeling it, and how to move through it.</p>
             </div>
-            <div class="faq">
-                <div class="question">
-                    <h3>how will i communicate with my clinical?</h3>
-                    <svg width="15" height="10" viewBox="0 0 42 25">
-                        <path d="M3 3L21 21L39 3" stroke="black" stroke-width="7" stroke-linecap="round" />
-                    </svg>
-                </div>
-                <div class="answer">
-                    <p>"With Aman, you can connect with your clinician seamlessly through video calls. For every session, you have the option to engage in a secure and confidential video call with your clinician using your phone, tablet, or computer. Enjoy the convenience of receiving the help you're looking for from the comfort of your home."</p>
-                </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>How will I talk with my clinician?</summary>
+            <div class="faq-answer">
+                <p>Every session is a secure and confidential video call with your clinician. You can join from your phone, tablet or computer, from the comfort of your home.</p>
             </div>
-            <div class="faq">
-                <div class="question">
-                    <h3>what to do if i am unhappy with my clinical?</h3>
-                    <svg width="15" height="10" viewBox="0 0 42 25">
-                        <path d="M3 3L21 21L39 3" stroke="black" stroke-width="7" stroke-linecap="round" />
-                    </svg>
-                </div>
-                <div class="answer">
-                    <p>Our clinicians have different specialties and approaches. If at any point you feel that your initial choice of clinician is not a good fit, then simply schedule a consultation with another clinician until you find the person best suited to your needs.</p>
-                </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>What if I am unhappy with my clinician?</summary>
+            <div class="faq-answer">
+                <p>Our clinicians have different specialties and approaches. If you feel your first choice is not a good fit, simply book a session with another clinician until you find the person best suited to your needs.</p>
+                <p><a href="{{ url('Therapists') }}">Browse all therapists</a></p>
             </div>
-        </section>
-        <footer class="footer" id="footer">
-            <div class="social-media">
-                <h2>Follow us on social media</h2>
-                <!-- Add your social media icons or links here -->
+        </details>
+    </div>
+
+    <aside class="faq-help">
+            <i class="ph ph-chat-circle-text" aria-hidden="true"></i>
+            <div>
+                <h2>Still have a question?</h2>
+                <p>Send us a message and our team will reply by email.</p>
+                <a class="btn btn-outline" href="{{ url('aboutus') }}#contact">Contact us</a>
             </div>
-            <div class="connect-amman">
-                <h2>About us</h2>
-                <br>
-                <p>Aman connects you with qualified, bilingual experts from Syria and the Middle East through secure video therapy sessions.</p>
-            </div>
-            <div class="quick-links">
-                <h2>Useful Links</h2>
-                <br>
-                <ul>
-                    <li>
-                        <a href="{{ url('aboutus') }}">About us</a>
-                    </li>
-                    <li>
-                        <a href="{{ url('aboutus') }}">Contact us</a>
-                    </li>
-                    <li>
-                        <a href="{{ url('Therapists') }}">Experts</a>
-                    </li>
-                    <li>
-                        <a href="faq.html">Frequently Asked Questions</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2023 Aman. All Rights Reserved.</p>
-            </div>
-            <div class="logo-footer">
-                <img src="/images/ligo.png" alt="footer logo">
-            </div>
-        </footer>
-       
-        @endsection
+        </aside>
+
+</div>
+@endsection

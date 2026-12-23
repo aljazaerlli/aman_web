@@ -13,7 +13,7 @@ nav {
 }
 
 .navbar-one {
-    background-color: #286155;
+    background-color: #638181;
     color: white;
     height: 40px;
     cursor: pointer;
@@ -74,7 +74,7 @@ li {
 }
 
 /* Adjusted anchor (a) styles for underline effect */
-a {
+.flex a {
     text-decoration: none;
     text-transform: capitalize;
     font-size: 18px;
@@ -85,7 +85,7 @@ a {
     position: relative;
 }
 
-a::after {
+.flex a::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -98,7 +98,7 @@ a::after {
     transition: transform 0.3s ease-in-out;
 }
 
-a:hover::after {
+.flex a:hover::after {
     transform: scaleX(1);
 }
 /* Styles for the dropdown */

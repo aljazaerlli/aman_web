@@ -39,18 +39,16 @@
                 <div class="card-body">
                     <table id="data_table" class="table">
                         <thead>
-
                             <tr>
                                 <th>ID</th>
-                                <th class="nosort">Avatar</th>
-                                <th>name</th>
+                                <th class="nosort">Photo</th>
+                                <th>Name</th>
                                 <th>Email</th>
-                                <th>speaciality</th>
-                                <th>speaks</th>
-                                <th>rate</th>
-                                <th>EDUCATION</th>
-                                <th></th>
-                                <th></th>
+                                <th>Specialties</th>
+                                <th>Languages</th>
+                                <th>Rate</th>
+                                <th>Education</th>
+                                <th class="nosort"><span class="sr-only">Actions</span></th>
                             </tr>
                         </thead>
                         <tbody>

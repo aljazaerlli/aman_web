@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Aman – About page
+   Builds on /css/aman.css. Every class here starts with .ab-
+   ========================================================================== */
+
+/* ---------- Our story ---------- */
+.ab-story {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: var(--s5);
+    align-items: center;
+    padding-block: var(--s5);
+}
+.ab-story h1 { color: var(--green); margin-bottom: .2rem; }
+.ab-story__sub { font-size: 1.25rem; font-weight: 500; color: var(--muted); margin-bottom: var(--s3); }
+.ab-story__text > p:not(.ab-story__sub) { max-width: 62ch; }
+.ab-story__photo { margin: 0; }
+.ab-story__photo img {
+    display: block; width: 100%;
+    aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: var(--radius); box-shadow: var(--shadow);
+}
+
+/* ---------- Statistic inside the story ----------
+   Sits between "the problem" and "our mission" as the evidence for it. */
+.ab-stat {
+    display: grid; grid-template-columns: auto 1fr; align-items: center;
+    gap: var(--s3);
+    margin: var(--s3) 0;
+    padding: var(--s2) 0 var(--s2) var(--s3);
+    border-inline-start: 4px solid var(--green);
+}
+.ab-stat p { margin: 0; }
+.ab-stat__num {
+    font-size: clamp(2.6rem, 5vw, 3.5rem); font-weight: 800; line-height: 1;
+    letter-spacing: -.02em; color: var(--green); white-space: nowrap;
+}
+.ab-stat__text { max-width: 38ch; font-weight: 500; }
+
+/* ---------- Why therapy (sage band, as before) ---------- */
+.ab-why { background: var(--sage-deep); color: #fff; padding-block: var(--s5); }
+.ab-why__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s5); align-items: center;
+}
+.ab-why h2 { color: #fff; }
+.ab-why__text p { color: #fff; max-width: 58ch; }
+.ab-why__cards {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 177px)); justify-content: center; gap: var(--s2);
+    list-style: none; margin: 0; padding: 0;
+}
+.ab-why__cards li:nth-child(2) { translate: 0 var(--s3); }   /* gentle stagger, like the original */
+.ab-why__cards img {
+    display: block; width: 100%; max-width: 177px; height: auto;
+    border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+
+/* ---------- Join ---------- */
+.ab-join {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--s2) var(--s4);
+    padding-block: var(--s4);
+    border-bottom: 1px solid var(--line);
+}
+.ab-join p { margin: 0; max-width: 60ch; font-size: 1.15rem; font-weight: 500; }
+
+/* ---------- Contact ---------- */
+.ab-contact { padding-block: var(--s5) 0; scroll-margin-top: 80px; }
+.ab-contact__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s5); align-items: start;
+}
+.ab-contact__intro h2 { color: var(--green); }
+.ab-contact__intro .muted { display: flex; align-items: center; gap: .4rem; font-size: .98rem; }
+.ab-form { padding: var(--s4) var(--s3); }
+.ab-form .notice { margin-bottom: var(--s2); }
+.ab-form [aria-invalid="true"] { border-color: var(--danger); }
+.ab-form textarea { resize: vertical; min-height: 140px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .ab-story, .ab-why__grid, .ab-contact__grid { grid-template-columns: 1fr; gap: var(--s4); }
+    .ab-story { padding-block: var(--s4); }
+    .ab-story__photo img { aspect-ratio: 3 / 2; }
+    .ab-why__cards li:nth-child(2) { translate: none; }
+}
+@media (max-width: 560px) {
+    .ab-stat { grid-template-columns: 1fr; gap: var(--s1); padding-inline-start: var(--s2); }
+    .ab-why__cards { gap: var(--s1); }
+    .ab-join .btn { width: 100%; }
+}

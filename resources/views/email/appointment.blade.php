@@ -47,6 +47,11 @@
         <p><strong>With:</strong> {{ $mailData['expertName'] }}</p>
         <p><strong>Where:</strong> 1 Post Office, Damascus</p>
         <p><strong>Contact:</strong> +963-978025459</p>
+        <p>Join the meeting:</p>
+        <div style="margin-top: 20px;">
+        <a href="{{ $mailData['joinUrl'] }}" style="display: inline-block; background-color: #286155; color: white; text-decoration: none; padding: 10px 20px; border-radius: 5px; display: inline-block;">Join Session</a>
     </div>
+    </div>
+  
 </body>
 </html>

@@ -90,7 +90,11 @@
 
     <header>
         <h1>Therapy Sessions</h1>
-        <button class="logout-btn" onclick="logout()">Logout</button>
+        <form id="logoutForm" action="{{ route('signout') }}" method="POST">
+    @csrf
+</form>
+
+<button class="logout-btn" onclick="document.getElementById('logoutForm').submit()">Logout</button>
     </header>
 
     <main>
@@ -100,7 +104,7 @@
             <p>Therapist:  {{ $booking->expert->name }}</p>
             <p>Date: {{ $booking->date }}</p>
             <p>Time: {{ $booking->time }}</p>
-            <a href="#" class="join-link">Join Session</a>
+            <a href="{{ $booking->join_url }}"  class="join-link">Join Session</a>
            
         </div>
         <br>
@@ -111,12 +115,8 @@
 
     </main>
 
-    <script>
-        function logout() {
-            // Add your logout logic here
-            alert('Logout functionality will be added here.');
-        }
-    </script>
+  
 
+@include('partials.lenis')
 </body>
 </html>

@@ -29,31 +29,23 @@ Route::get('/', function () {
 
 
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-});
-Route::get('/Therapists', function () {
-    return view('frontend.Therapists'); 
-});
 Route::get('Therapists', 'App\Http\Controllers\FrontendController@showExpertsList')->name('experts.list');
 //total experts count 
-Route::get('/dashboard', [ExpertController::class, 'TotalExpert'])->name('dashboard');
+Route::get('/dashboard', [ExpertController::class, 'TotalExpert'])->middleware('auth:admin,expert')->name('dashboard');
 // routes/web.php
 
-Route::get('/therapy-sessions', function () {
-    return view('therapy_session');
-})->name('patient.sessions');
 
 Route::get('/room', function () {
     return view('room');
 });
 
 
-Route::get('/home', function () {return view('home');})->name('home');
+Route::get('/home', function () {
+    return view('home', ['experts' => \App\Models\Expert::latest('id')->take(8)->get()]);
+})->name('home');
 Route::get('/faqs', function () {return view('faqs');})->name('faqs');
-Route::get('/aboutus', function () {return view('about_us');})->name('aboutus');
 // Route::get('/experts/{expert}', [FrontendController::class, 'showExpert'])->name('experts.show');
-Route::get('/aboutus', [App\Http\Controllers\ContactController::class, 'showForm']);
+Route::get('/aboutus', [App\Http\Controllers\ContactController::class, 'showForm'])->name('aboutus');
 Route::post('/aboutus', [App\Http\Controllers\ContactController::class, 'sendEmail'])->name('contactUs.sendEmail');
 Route::get('/new-appointment/{expertId}', 'App\Http\Controllers\FrontendController@show')->name('create.appointment');
 // search route 
@@ -67,11 +59,13 @@ Route::middleware('auth:admin')->group(function () {
 
     // Routes accessible only to admin users
     Route::resource('Expert','App\Http\Controllers\ExpertController');
+    Route::resource('Patient','App\Http\Controllers\PatientController');
+    Route::get('/patients', 'App\Http\Controllers\PatientController@patients')->name('patients');
     Route::resource('admin','App\Http\Controllers\AdminController');
     Route::get('/patients/bookings','App\Http\Controllers\PatientController@index')->name('patient');
     Route::get('/patients/all','App\Http\Controllers\PatientController@allTimeAppointment')->name('all.bookings');
-    // 
-    
+    Route::resource('Payment', 'App\Http\Controllers\PaymentController');
+
 });
 Route::middleware(['auth:expert'])->group(function () {
     // Your expert routes go here

@@ -1,236 +1,158 @@
-<!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+@extends('frontend.home.main_site')
+@section('title', ucwords($expert->name))
 
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+@section('cssfile')
+    <link rel="stylesheet" href="{{ asset('css/pages/expert.css') }}">
+@endsection
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+@php
 
-    <!-- Scripts -->
-    <script src="{{ asset('public/js/app.js') }}"defer></script>
+    $languages = collect(explode(',', (string) $expert->speaks))->map(fn ($l) => ucfirst(trim($l)))->filter()->implode(', ');
+    $firstName = ucfirst(strtok(trim(preg_replace('/^dr\.?\s*/i', '', $expert->name)), ' '));
+    $price = rtrim(rtrim(number_format((float) $expert->rate, 2), '0'), '.');
 
-   <!--for datepicker-->
-      <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-       <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"defer></script>
-      
-    <!--for datepicker-->
+    // Only today and future dates can be booked; past dates are hidden.
+    $today = \Illuminate\Support\Carbon::today()->toDateString();
+    $upcoming = collect($availableDates)->filter(fn ($d) => $d >= $today)->sort()->values();
+    $isPatient = auth('patient')->check();
+@endphp
 
-        
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+@section('jsfile')
+    @if($isPatient && $upcoming->count())
+    <script>
+        (function () {
+            var form = document.getElementById('bookingForm');
+            var dateInput = document.getElementById('booking-date');
+            var apptInput = document.getElementById('booking-appointment');
+            var summary = document.getElementById('booking-summary');
+            var submit = document.getElementById('booking-submit');
 
-<!-- Include jQuery -->
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+            form.addEventListener('change', function (e) {
+                if (e.target.name !== 'time') return;
+                // Send the date and appointment that belong to the chosen time.
+                dateInput.value = e.target.dataset.date;
+                apptInput.value = e.target.dataset.appointment;
+                summary.textContent = e.target.dataset.label + ' at ' + e.target.dataset.timeLabel;
+                submit.disabled = false;
+            });
+            form.addEventListener('submit', function (e) {
+                if (!form.querySelector('input[name="time"]:checked')) { e.preventDefault(); }
+                else { submit.disabled = true; submit.textContent = 'Opening PayPal…'; }
+            });
+        })();
+    </script>
+    @endif
+@endsection
 
-<!-- Include Bootstrap JS -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+@section('content')
+<div class="am-container ex">
 
-    <!-- Styles -->
-    <link href="{{ asset('css1/experts.css') }}" rel="stylesheet">
-    <link href="{{ asset('css1/app.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    
-   
-    
+    <a class="ex-back" href="{{ route('experts.list') }}"><i class="ph ph-arrow-left" aria-hidden="true"></i> All therapists</a>
 
- <link rel="stylesheet" href="{{asset('public/template/dist/css/theme.min.css')}}">
-  
-</head>
-<body>
-<div id="app">
-    <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-        <div class="container">
-            <a style="color: #000; font-weight: bold;" class="navbar-brand" href="{{ url('/') }}">
-                Aman
-            </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+    {{-- Messages from the booking flow --}}
+    @foreach($errors->all() as $error)
+        <p class="notice notice--error ex-notice" role="alert">{{ $error }}</p>
+    @endforeach
+    @if(Session::has('message'))<p class="notice ex-notice" role="status">{{ Session::get('message') }}</p>@endif
+    @if(Session::has('errmessage'))<p class="notice notice--error ex-notice" role="alert">{{ Session::get('errmessage') }}</p>@endif
+    @if(Session::has('error'))<p class="notice notice--error ex-notice" role="alert">{{ Session::get('error') }}</p>@endif
 
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <!-- Left Side Of Navbar -->
-                <ul class="navbar-nav mr-auto">
+    <div class="ex-layout">
 
-                </ul>
-
-                <!-- Right Side Of Navbar -->
-                <ul class="navbar-nav ml-auto">
-                    <!-- Authentication Links -->
-                    
-                            <li class="nav-item">
-                                <a href="{{ url('user-profile') }}" class="nav-link" >Profile</a>
-                            </li>
-                       
-                            <li class="nav-item">
-                                <a href="{{ url('dashboard') }}" class="nav-link">My Sessions</a>
-                            
-                            
-
-                            <li class="nav-item dropdown">
-    <a style="color: #000; font-size:16px; font-weight: bold;" id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-        <span class="caret"></span>
-    </a>
-
-    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-        <!-- Other dropdown items go here -->
-
-        <a class="dropdown-item" href="{{ route('signin') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-            Logout
-        </a>
-
-        <form id="logout-form" action="{{ route('signout') }}" method="POST" style="display: none;">
-            @csrf
-        </form>
-    </div>
-</li>
-                   
-                            <li class="nav-item">
-                                <a style="color: #fff; font-size:16px; font-weight: bold;" class="nav-link" href="{{ url('/Auth/SignIn') }}">Register</a>
-                            </li>
-                     
-                </ul>
-            </div>
-        </div>
-    </nav>
-</div>
-
-<div class="container">
-    <div class="row">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="text-center">Therapist Information</h4>
-                    <br>
-                    <img src="{{ asset($expert->image) }}" width="100px" style="border-radius: 50%;">
-                    
-                    <p class="lead"> Name: {{ ucfirst($expert->name) }}</p>
-                    <p class="lead"> Degree: {{ $expert->education }}</p>
-                    <p class="lead"> Specialization:  {{ implode(', ', $expert->specialization) }}</p>
+        {{-- Profile --}}
+        <article class="ex-profile">
+            <header class="ex-head">
+                <img class="ex-photo" src="{{ asset($expert->image) }}" alt="Photo of {{ $expert->name }}">
+                <div class="ex-head__text">
+                    <h1>{{ $expert->name }}</h1>
+                    @if($expert->education)<p class="ex-edu">{{ ucfirst($expert->education) }}</p>@endif
+                    <ul class="ex-facts">
+                        <li><i class="ph ph-briefcase" aria-hidden="true"></i> {{ $expert->years_of_experience }} years of experience</li>
+                        @if($languages)<li><i class="ph ph-translate" aria-hidden="true"></i> {{ $languages }}</li>@endif
+                        <li><i class="ph ph-video-camera" aria-hidden="true"></i> Online video sessions</li>
+                    </ul>
                 </div>
-            </div>
-        </div>
+            </header>
 
-        <div class="col-md-9">
-            @foreach($errors->all() as $error)
-                <div class="alert alert-danger">{{ $error }}</div>
-            @endforeach
-
-            @if(Session::has('message'))
-                <div class="alert alert-success">
-                    {{ Session::get('message') }}
-                </div>
-            @endif
-
-            @if(Session::has('errmessage'))
-                <div class="alert alert-danger">
-                    {{ Session::get('errmessage') }}
-                </div>
-            @endif
-                <br>
-            <form action="{{ route('booking.appointment') }}" method="post" id="bookingForm">
-    @csrf
-    @auth('patient')
-        @foreach($availableDates as $date)
-            <div class="card">
-                <div class="card-header">{{ $date }}</div>
-                <div class="card-body">
-                    <div class="row">
-                    @foreach ($times[$date] as $appointmentId => $appointmentTimes)
-                    @foreach ($appointmentTimes as $time)
-                        <div class="col-md-4">
-                            <label class="btn btn-outline-secondary custom-label">
-                                <input type="radio" name="time" value="{{ $time->time }}" class="custom-radio">
-                                <span>{{ $time->time }}</span>
-                            </label>
-                            <input type="hidden" name="expertId" value="{{ $expertId }}">
-                            <input type="hidden" name="date" value="{{ $date }}">
-                            <input type="hidden" name="appointmentId" value="{{ $appointmentId }}">
-                        </div>
-                            @endforeach
-                        @endforeach
-                        @if ($fullyBooked[$date][$appointmentId])
-                    <div class="col-md-12 text-center">
-                        <p class="text-danger font-weight-bold">Fully Booked</p>
-                    </div>
+            <section class="ex-section" aria-labelledby="about-title">
+                <h2 id="about-title">About me</h2>
+                @if(trim((string) $expert->about_me) !== '')
+                    <p class="ex-about">{{ $expert->about_me }}</p>
+                @else
+                    <p class="muted">{{ $firstName }} hasn't written an introduction yet.</p>
                 @endif
-                    </div>
+            </section>
+
+            <section class="ex-section" aria-labelledby="topics-title">
+                <h2 id="topics-title">I can help with</h2>
+                <div class="ex-tags">
+                    @foreach($expert->specialization as $specialty)
+                        <span class="tag">{{ $specialty }}</span>
+                    @endforeach
                 </div>
-            </div>
-        @endforeach
+            </section>
+        </article>
 
-        <div class="card-footer">
-        <button type="button" class="btn btn-success" style="width: 100%;" data-toggle="modal" data-target="#paymentModal">Book Appointment</button>
-        <div class="modal fade" id="paymentModal" tabindex="-1" role="dialog" aria-labelledby="paymentModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="paymentModalLabel">Choose Payment Method</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <label for="payment_method">Payment Method:</label>
-                <select id="payment_method" name="payment_method" required>
-                    <option value="paypal">PayPal</option>
-                    <!-- Add other payment options as needed -->
-                </select>
-            </div>
-            <!-- Move the hidden input outside of modal-body -->
-            <input type="hidden" name="payment_method" id="payment_method_input" value="paypal">
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary" onclick="processPayment()" style="background-color: #286155;">Proceed to Payment</button>
-            </div>
-        </div>
+        {{-- Booking --}}
+        <aside class="ex-book card" aria-labelledby="book-title">
+            <h2 id="book-title">Book a session</h2>
+            <p class="ex-price">${{ $price }} <span>per session</span></p>
+
+            @if(!$isPatient)
+                <div class="ex-gate">
+                    <i class="ph ph-lock-simple" aria-hidden="true"></i>
+                    <p>Log in or create an account to see {{ $firstName }}'s open times and book a session.</p>
+                    <a class="btn btn-primary btn-block" href="{{ route('signin') }}">Log in / Sign up</a>
+                </div>
+
+            @elseif($upcoming->isEmpty())
+                <div class="ex-gate">
+                    <i class="ph ph-calendar-x" aria-hidden="true"></i>
+                    <p>{{ $firstName }} has no open times right now. Please check again soon, or choose another therapist.</p>
+                    <a class="btn btn-outline btn-block" href="{{ route('experts.list') }}">See other therapists</a>
+                </div>
+
+            @else
+                <form action="{{ route('booking.appointment') }}" method="post" id="bookingForm">
+                    @csrf
+                    <input type="hidden" name="expertId" value="{{ $expertId }}">
+                    <input type="hidden" name="date" id="booking-date" value="">
+                    <input type="hidden" name="appointmentId" id="booking-appointment" value="">
+                    <input type="hidden" name="payment_method" value="paypal">
+
+                    <fieldset class="ex-slots">
+                        <legend>Choose a time</legend>
+                        @foreach($upcoming as $date)
+                            @php $label = \Illuminate\Support\Carbon::parse($date)->format('l, j F'); @endphp
+                            <div class="ex-day">
+                                <p class="ex-day__label">{{ $label }}</p>
+                                @php $any = false; @endphp
+                                <div class="ex-day__times">
+                                    @foreach($times[$date] as $appointmentId => $appointmentTimes)
+                                        @foreach($appointmentTimes as $time)
+                                            @php $any = true; @endphp
+                                            <label class="ex-time">
+                                                <input type="radio" name="time" value="{{ $time->time }}"
+                                                       data-date="{{ $date }}" data-appointment="{{ $appointmentId }}" data-label="{{ $label }}" data-time-label="{{ \App\Models\Time::label($time->time) }}">
+                                                <span>{{ \App\Models\Time::label($time->time) }}</span>
+                                            </label>
+                                        @endforeach
+                                    @endforeach
+                                </div>
+                                @unless($any)<p class="ex-day__full">Fully booked</p>@endunless
+                            </div>
+                        @endforeach
+                    </fieldset>
+
+                    <div class="ex-summary">
+                        <p class="ex-summary__line"><span class="muted">Your session:</span> <strong id="booking-summary" aria-live="polite">No time chosen yet</strong></p>
+                        <button class="btn btn-primary btn-block" type="submit" id="booking-submit" disabled>Continue to payment</button>
+                        <p class="ex-summary__note"><i class="ph ph-shield-check" aria-hidden="true"></i> You'll pay ${{ $price }} securely with PayPal.</p>
+                    </div>
+                </form>
+            @endif
+        </aside>
+
     </div>
 </div>
-    </div>
-</div>
-</div>
-        </div>
-    @else
-        <p>Please login to make an appointment</p>
-        <a href="/Auth/SignUp">Register</a>
-        <a href="/Auth/SignIn">Login</a>
-    @endauth
-
-</form>
-
-    </div>
-</div>
-
-<script>
-    function initiatePayment() {
-        // Get the selected payment method
-        var paymentMethod = document.getElementById('payment_method').value;
-
-        // Perform actions based on the selected payment method
-        switch (paymentMethod) {
-            case 'paypal':
-                // Add any specific logic for PayPal, such as opening the PayPal modal
-                $('#paymentModal').modal('show');
-                break;
-            // Add other cases for different payment methods as needed
-            default:
-                alert('Invalid payment method');
-                break;
-        }
-    }
-
-    function processPayment() {
-        // Get the selected payment method
-        var paymentMethod = document.getElementById('payment_method').value;
-
-        // Add logic to handle the payment processing, e.g., submit the form with the payment method
-        // You can include the payment method in your form data if needed
-        document.getElementById('bookingForm').submit();
-    }
-</script>
-</body>
-</html>
+@endsection

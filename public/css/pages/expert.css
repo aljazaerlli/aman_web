@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Aman – Expert profile and booking page
+   Builds on /css/aman.css. Every class here starts with .ex-
+   ========================================================================== */
+
+.ex { padding-block: var(--s3) var(--s4); }
+
+.ex-back {
+    display: inline-flex; align-items: center; gap: .4rem;
+    margin-bottom: var(--s3); font-weight: 500; text-decoration: none;
+}
+.ex-back:hover { text-decoration: underline; }
+.ex-back .ph { transition: translate .3s cubic-bezier(.16, 1, .3, 1); }
+.ex-back:hover .ph { translate: -3px 0; }
+[dir="rtl"] .ex-back .ph { scale: -1 1; }
+
+.ex-notice { margin-bottom: var(--s2); }
+
+.ex-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: var(--s4);
+    align-items: start;
+}
+
+/* ---------- Profile ---------- */
+.ex-head {
+    display: grid; grid-template-columns: 180px 1fr; gap: var(--s3);
+    align-items: center;
+    padding-bottom: var(--s4); margin-bottom: var(--s4);
+    border-bottom: 1px solid var(--line);
+}
+.ex-photo {
+    width: 180px; height: 180px; object-fit: cover;
+    border-radius: 50%; border: 6px solid #fff;
+    box-shadow: 0 0 0 4px var(--green), var(--shadow);
+    background: var(--green-tint);
+}
+.ex-head h1 { text-transform: capitalize; margin-bottom: .3rem; }
+.ex-edu { font-size: 1.15rem; color: var(--muted); margin-bottom: var(--s2); }
+.ex-facts { display: flex; flex-wrap: wrap; gap: .5rem var(--s3); list-style: none; margin: 0; padding: 0; }
+.ex-facts li { display: inline-flex; align-items: center; gap: .4rem; }
+.ex-facts .ph { color: var(--green); font-size: 1.15rem; }
+
+.ex-section + .ex-section { margin-top: var(--s4); }
+.ex-section h2 { font-size: 1.35rem; color: var(--green); margin-bottom: var(--s1); }
+.ex-about { max-width: 65ch; white-space: pre-line; }
+.ex-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ex-tags .tag { font-size: 1rem; padding: .25rem .9rem; text-transform: capitalize; }
+
+/* ---------- Booking card ---------- */
+.ex-book { position: sticky; top: 92px; padding: var(--s3); }
+.ex-book h2 { font-size: 1.35rem; margin-bottom: .25rem; }
+.ex-price { font-size: 1.6rem; font-weight: 800; color: var(--green); margin-bottom: var(--s2); }
+.ex-price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+
+.ex-gate { text-align: center; padding: var(--s2) 0 0; border-top: 1px solid var(--line); }
+.ex-gate .ph { font-size: 2.25rem; color: var(--green); }
+.ex-gate p { margin: var(--s1) 0 var(--s2); }
+
+.ex-slots { border: 0; margin: 0; padding: var(--s2) 0 0; border-top: 1px solid var(--line); max-height: 420px; overflow-y: auto; }
+.ex-slots legend { font-weight: 700; padding: 0; margin-bottom: var(--s1); float: left; width: 100%; }
+.ex-day { clear: both; }
+.ex-day + .ex-day { margin-top: var(--s2); }
+.ex-day__label { margin: 0 0 .4rem; font-weight: 500; color: var(--muted); font-size: .98rem; }
+.ex-day__times { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ex-day__full { margin: 0; color: var(--danger); font-weight: 500; }
+
+.ex-time { position: relative; cursor: pointer; }
+.ex-time input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ex-time span {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 76px; min-height: 40px; padding: .3rem .8rem;
+    border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+    background: #fff; font-weight: 500;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+.ex-time:hover span { border-color: var(--green); color: var(--green); }
+.ex-time input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+.ex-time input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ex-time:active span { scale: .97; }
+
+.ex-summary { margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--line); }
+.ex-summary__line { margin-bottom: var(--s2); }
+.ex-summary__note {
+    display: flex; align-items: center; justify-content: center; gap: .35rem;
+    margin: var(--s1) 0 0; font-size: .95rem; color: var(--muted);
+}
+.ex-summary__note .ph { color: var(--green); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    .ex-layout { grid-template-columns: 1fr; }
+    .ex-book { position: static; }
+    .ex-slots { max-height: none; }
+}
+@media (max-width: 560px) {
+    .ex-head { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .ex-photo { width: 140px; height: 140px; }
+    .ex-facts { justify-content: center; }
+}

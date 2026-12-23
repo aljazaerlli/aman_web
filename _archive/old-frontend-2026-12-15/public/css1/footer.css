@@ -33,19 +33,19 @@
     max-width: 40px;
 }
 
-.footer a {
+.quick-links a {
     text-decoration: none;
     color: #286155;
 }
 
-.footer a:hover {
+.quick-links a:hover {
     text-decoration: underline;
 }
 
 /* Centering the copyright text */
 .copyright {
     position: absolute;
-    bottom: 10px;
+    bottom: -70px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -54,7 +54,7 @@
 .logo-footer img{
     width: 40px;
     position: absolute;
-    top: 50%;
+    top: 75%;
     left: 50%;
     transform: translate(-50%, 160%);
     cursor: pointer;

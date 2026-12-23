@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title')</title>
-    <!-- Include CSS files -->
+    <title>@yield('title', 'Aman') | Aman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="{{ asset('css/aman.css') }}">
+    <!-- Page-specific CSS (loads after the shared styles) -->
     @yield('cssfile')
-<!-- Include js files -->
-    @yield('jsfile')
 </head>
 <body>
-    <!-- Header Section -->
-    @include('frontend.layouts.header')
+    @include('partials.nav')
 
-    <!-- Content Section -->
-    @yield('content')
+    <main id="main">
+        @yield('content')
+    </main>
 
-    <!-- Footer Section -->
-   
-    <!-- Include JavaScript files -->
+    @include('partials.footer')
+
+    <!-- Page-specific JavaScript -->
     @yield('jsfile')
+    @include('partials.lenis')
 </body>
 </html>

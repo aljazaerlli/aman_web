@@ -3,26 +3,51 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Contracts\Auth\Authenticatable;
-use Illuminate\Auth\Authenticatable as AuthenticatableTrait;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Interfaces\UserInterface;
 
-class Admin extends Model implements Authenticatable
+class Admin extends Authenticatable implements UserInterface
 {
-    use HasFactory, AuthenticatableTrait;
-    protected $table = 'admins';
-    protected $fillable = ['name', 'email', 'password', 'role'];
+    use HasFactory;
 
-    public function isAdmin()
+    protected $fillable = [
+        'name', 'email', 'password', 'role'
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
+    ];
+
+    // UserInterface implementation
+    public function getEmail(): string
     {
-        return true; // Experts are not admins in this example
+        return $this->email;
     }
 
-    public function isExpert()
+    public function getRole(): string
     {
-        return false; // Experts are considered experts in this example
+        return $this->role;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    // Add the missing method
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    // You might also want these for consistency
+    public function isExpert(): bool
+    {
+        return $this->role === 'expert';
+    }
+
+    public function isPatient(): bool
+    {
+        return $this->role === 'patient';
     }
 }
-
-
-

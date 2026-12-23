@@ -34,11 +34,12 @@
                         <tr>
                           <th scope="col">#</th>
                           <th scope="col">Date</th>
-                          <th scope="col">User</th>
+                          <th scope="col">Patient</th>
                           <th scope="col">Email</th>
 
                           <th scope="col">Time</th>
                           <th scope="col">Expert</th>
+                          <th scope="col">Email</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -49,10 +50,10 @@
                           <td>{{ optional($booking->patient)->name ?? 'No User Available' }}</td>
                           <td>{{ optional($booking->patient)->email ?? 'No User Available' }}</td>
                           <td>{{$booking->time}}</td>
-                          <td>{{$booking->expert->name}}</td>
-                        </tr>
+                          <td>{{ $booking->expert?->name ?? 'N/A' }}</td>
+                          <td>{{ $booking->expert?->email ?? 'N/A' }}</td>
                         @empty
-                        <td>There is no any appointments !</td>
+                        <td>Sorry There is no any appointments !</td>
                         @endforelse
                        
                       </tbody>

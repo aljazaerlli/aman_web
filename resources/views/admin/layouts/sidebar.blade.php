@@ -1,83 +1,72 @@
+@php
+    // Marks the menu link for the page you are on.
+    $is = fn (...$patterns) => request()->routeIs(...$patterns) ? 'active' : '';
+@endphp
 <div class="page-wrap">
-                <div class="app-sidebar colored">
-                    <div class="sidebar-header">
-                        <a class="header-brand" href="index.html">
-                            <span class="text">Amantherapy</span>
-                        </a>
-                        <button type="button" class="nav-toggle"><i data-toggle="expanded" class="ik ik-toggle-right toggle-icon"></i></button>
-                        <button id="sidebarClose" class="nav-close"><i class="ik ik-x"></i></button>
-                    </div>
-                    
-                    <div class="sidebar-content">
-                        <div class="nav-container">
-                            <nav id="main-menu-navigation" class="navigation-main">
-                                <div class="nav-lavel">Navigation</div>
-                                <div class="nav-item">
-                                    <a href="{{ url('/dashboard') }}"><i class="ik ik-bar-chart-2"></i><span>Dashboard</span></a>
-                                </div>
-                                @auth('admin')
-                                <div class="nav-item has-sub">
-                                    <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>experts</span> </a>
-                                    <div class="submenu-content">
-                                        <a href="{{ route('Expert.create') }}" class="menu-item active">add experts</a>
-                                        <a href="{{ route('Expert.index') }}" class="menu-item active">view experts</a>
-                                    </div>
-                                </div>
-                                
-                                <div class="nav-item has-sub">
-                                    <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Experts</span> </a>
-                                    <div class="submenu-content">
-                                        <a href="{{ route('Expert.create') }}" class="menu-item active">add experts</a>
-                                        <a href="{{ route('Expert.index') }}" class="menu-item active">view experts</a>
-                                    </div>
-                                </div>
+    <div class="app-sidebar colored">
+        <div class="sidebar-header">
+            <a class="header-brand adm-brand" href="{{ url('/dashboard') }}">
+                <img src="{{ asset('images/ligo.png') }}" alt="">
+                <span>Aman</span>
+            </a>
+            <button type="button" class="nav-toggle" aria-label="Collapse menu"><i data-toggle="expanded" class="ik ik-toggle-right toggle-icon"></i></button>
+            <button id="sidebarClose" class="nav-close" aria-label="Close menu"><i class="ik ik-x"></i></button>
+        </div>
 
-                                <div class="nav-item has-sub">
-                                    <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Admin</span> </a>
-                                    <div class="submenu-content">
-                                        <a href="{{ route('admin.create') }}" class="menu-item active">add admin</a>
-                                        <a href="{{ route('admin.index') }}" class="menu-item active">view admin</a>
-                                    </div>
-                                </div>
-                               
-                                <div class="nav-lavel">Patients</div>
-                                <div class="nav-item has-sub active ">
-                                    <a href="#"><i class="ik ik-edit"></i><span>Patients</span></a>
-                                    <div class="submenu-content">
-                                        <a href="{{ route('patient') }}" class="menu-item active">Bookings</a>
-                                        <a href="{{ route('all.bookings')}}"class="menu-item active">All Timem bookings</a>
-                                    </div>
-                                </div>
-                               
-                                @endauth
-                                @auth('expert')
-                                <div class="nav-item has-sub">
-                                    <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Appoinments</span> </a>
-                                    <div class="submenu-content">
-                                        <a href="{{ route('Appointment.create') }}" class="menu-item active">Create appointment</a>
-                                        <a href="{{ route('Appointment.index') }}" class="menu-item active">Check appointments</a>
-                                    </div>
-                                </div>
-                                <div class="nav-item has-sub">
-                                    <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>My patients</span> </a>
-                                    <div class="submenu-content">
-                                        <a href="{{ route('patient_booking') }}" class="menu-item active">Patient bookings</a>
-                                        
-                                    </div>
-                                </div>
-                               
-                                @endauth
-                                
-                                <div class="nav-item has-sub">
-                                    <a href="#"><i class="ik ik-gitlab"></i><span>appoinments view</span> 
-                                    <div class="submenu-content">
-                                        <a href="ui/modals.html" class="menu-item">all time appoinment</a>
-                                    
-                                    </div>
-                                </div>
-                              
-                              
-                            </nav>
-                        </div>
+        <div class="sidebar-content">
+            <div class="nav-container">
+                <nav id="main-menu-navigation" class="navigation-main" aria-label="Dashboard">
+                    <div class="nav-item {{ $is('dashboard') }}">
+                        <a href="{{ url('/dashboard') }}"><i class="ph ph-squares-four" aria-hidden="true"></i><span>Overview</span></a>
                     </div>
-                </div>
+
+                    @auth('admin')
+                    <div class="nav-lavel">Experts</div>
+                    <div class="nav-item {{ $is('Expert.index', 'Expert.edit', 'Expert.show') }}">
+                        <a href="{{ route('Expert.index') }}"><i class="ph ph-users-three" aria-hidden="true"></i><span>All experts</span></a>
+                    </div>
+                    <div class="nav-item {{ $is('Expert.create') }}">
+                        <a href="{{ route('Expert.create') }}"><i class="ph ph-user-plus" aria-hidden="true"></i><span>Add expert</span></a>
+                    </div>
+
+                    <div class="nav-lavel">Patients</div>
+                    <div class="nav-item {{ $is('patients') }}">
+                        <a href="{{ route('patients') }}"><i class="ph ph-users" aria-hidden="true"></i><span>All patients</span></a>
+                    </div>
+                    <div class="nav-item {{ $is('patient') }}">
+                        <a href="{{ route('patient') }}"><i class="ph ph-calendar-check" aria-hidden="true"></i><span>Bookings</span></a>
+                    </div>
+                    <div class="nav-item {{ $is('all.bookings') }}">
+                        <a href="{{ route('all.bookings') }}"><i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i><span>All-time bookings</span></a>
+                    </div>
+
+                    <div class="nav-lavel">Money</div>
+                    <div class="nav-item {{ $is('Payment.*') }}">
+                        <a href="{{ route('Payment.index') }}"><i class="ph ph-credit-card" aria-hidden="true"></i><span>Payments</span></a>
+                    </div>
+
+                    <div class="nav-lavel">Team</div>
+                    <div class="nav-item {{ $is('admin.index') }}">
+                        <a href="{{ route('admin.index') }}"><i class="ph ph-shield-check" aria-hidden="true"></i><span>All admins</span></a>
+                    </div>
+                    <div class="nav-item {{ $is('admin.create') }}">
+                        <a href="{{ route('admin.create') }}"><i class="ph ph-user-circle-plus" aria-hidden="true"></i><span>Add admin</span></a>
+                    </div>
+                    @endauth
+
+                    @auth('expert')
+                    <div class="nav-lavel">My work</div>
+                    <div class="nav-item {{ $is('Appointment.index') }}">
+                        <a href="{{ route('Appointment.index') }}"><i class="ph ph-calendar-dots" aria-hidden="true"></i><span>My appointments</span></a>
+                    </div>
+                    <div class="nav-item {{ $is('Appointment.create') }}">
+                        <a href="{{ route('Appointment.create') }}"><i class="ph ph-calendar-plus" aria-hidden="true"></i><span>Add open times</span></a>
+                    </div>
+                    <div class="nav-item {{ $is('patient_booking') }}">
+                        <a href="{{ route('patient_booking') }}"><i class="ph ph-users" aria-hidden="true"></i><span>Patient bookings</span></a>
+                    </div>
+                    @endauth
+                </nav>
+            </div>
+        </div>
+    </div>

@@ -8,7 +8,8 @@
 
 body {
    overflow: scroll;
-    background-color: #ffffff;
+   scroll-behavior: smooth;
+    background-color: #F1F0ED;
     width: 100%;
     min-height: 100vh;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -18,6 +19,7 @@ body {
 .banner {
     background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(/images/idk.jpg);
     width: 100%;
+    justify-content: center;
     height: 80vh;
     background-size: cover;
     background-position: center;
@@ -30,11 +32,16 @@ body {
     margin: 0 auto;
     padding: 100px 20px;
     text-align: center;
+    
 }
 
 .banner-content {
     width: 70%;
     margin: 0 auto;
+    justify-content: center;
+    
+    top: 50%;
+    transform: translateY(50%);
 }
  /* online therapy text */
 .banner-content span {
@@ -45,19 +52,25 @@ body {
         text-shadow: 10px 30px 30px #000000; /* Adjust values as needed */
         display: block;
         margin-bottom: 20px;
+        justify-content: center;
     
     
 }
 /* book appointment text */
 .banner-content h1 {
-    font-size: 30px;
+    font-size: 40px;
     color: #ffffffda;
+    font-family: Tajawal;
+    font-weight: bold;
+    left: 10%;
     margin-bottom: 20px;
     text-shadow: 10px 30px 30px #000000; /* Adjust values as needed */
 }
 
 .banner-content p {
     font-size: 18px;
+    margin-top: 10px;
+    justify-content: center;
 }
 /* start of footer design */
 
@@ -131,7 +144,7 @@ body {
     height: auto; /* Maintain aspect ratio */
 }
 .images-conatiner1 {
-    background-color: #286155;
+    background-color: #638181;
     width: 100%;
     height: 110%;
     display: flex;
@@ -142,7 +155,7 @@ body {
 
 /* now we edit the icons seciton */
 .feature-setion {
-    background-color: #286155;
+    background-color: #638181;
     width: 100%;
 }
 
@@ -335,143 +348,60 @@ body {
     left: 50%;
     transform: translateX(-50%); /* Center the image horizontally */
 }
+.spinner {
+  display: none; /* Hide spinner by default */
+  position: fixed;
+  z-index: 9999; /* High z-index to cover everything */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+}
 
-/* Existing CSS code */
+.cube1, .cube2 {
+  background-color: #333;
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  -webkit-animation: sk-cubemove 1.8s infinite ease-in-out;
+  animation: sk-cubemove 1.8s infinite ease-in-out;
+}
 
-/* Existing CSS code */
+.cube2 {
+  -webkit-animation-delay: -0.9s;
+  animation-delay: -0.9s;
+}
 
-/* Adjustments for smaller screens */
-@media (max-width: 576px) {
-    .container {
-      padding: 80px 10px; /* Reduce padding */
-    }
-  
-    .banner-content {
-      width: 90%; /* Adjust width */
-    }
-  
-    .banner-content span {
-      font-size: 32px; /* Reduce font size */
-      padding-top: 20px; /* Reduce top padding */
-    }
-  
-    .banner-content h1 {
-      font-size: 22px; /* Reduce font size */
-      margin-bottom: 10px; /* Reduce bottom margin */
-    }
-  
-    .images-conatiner h1 {
-      font-size: 24px; /* Reduce font size */
-    }
-  
-    .images-conatiner h2,
-    .images-conatiner h3 {
-      font-size: 18px; /* Reduce font size */
-    }
-  
-    .btn-start {
-      font-size: 14px;
-      padding: 10px 30px; /* Adjust padding */
-    }
-  
-    .features-box h1 {
-      font-size: 18px; /* Reduce font size */
-    }
-  
-    .features-box p {
-      font-size: 14px;
-    }
-  
-    .start-text {
-      font-size: 22px; /* Reduce font size */
-      padding-bottom: 10px; /* Reduce bottom padding */
-    }
-  
-    .btn-container {
-      padding-top: 20px; /* Reduce top padding */
-      padding-bottom: 20px; /* Reduce bottom padding */
-    }
-  
-    .btn-meet {
-      font-size: 16px;
-      padding: 12px 32px; /* Adjust padding */
-    }
-  
-    .wrapper {
-      padding-bottom: 40px; /* Reduce bottom padding */
-    }
-  
-    .wrapper h1 {
-      font-size: 22px; /* Reduce font size */
-      padding-top: 20px; /* Reduce top padding */
-      padding-bottom: 10px; /* Reduce bottom padding */
-    }
-  
-    .wrapper p {
-      font-size: 16px;
-    }
-  
-    .wrapper .carousel .card1 {
-      padding-bottom: 15px; /* Reduce bottom padding */
-    }
-  
-    .wrapper .carousel .card1 h2 {
-      font-size: 20px; /* Reduce font size */
-      margin: 20px 0 10px;
-    }
-  
-    .wrapper .carousel .card1 p {
-      font-size: 16px;
-    }
+@-webkit-keyframes sk-cubemove {
+  25% { -webkit-transform: translateX(42px) rotate(-90deg) scale(0.5); }
+  50% { -webkit-transform: translateX(42px) translateY(42px) rotate(-180deg); }
+  75% { -webkit-transform: translateX(0px) translateY(42px) rotate(-270deg) scale(0.5); }
+  100% { -webkit-transform: rotate(-360deg); }
+}
+
+@keyframes sk-cubemove {
+  25% { 
+      transform: translateX(42px) rotate(-90deg) scale(0.5);
+      -webkit-transform: translateX(42px) rotate(-90deg) scale(0.5);
   }
-  
-  /* Further adjustments for smaller screens */
-  @media (max-width: 360px) {
-    .banner-content span {
-      font-size: 28px; /* Reduce font size */
-    }
-  
-    .banner-content h1 {
-      font-size: 20px;
-      margin-bottom: 8px; /* Reduce bottom margin */
-    }
-  
-    .images-conatiner h1 {
-      font-size: 20px;
-    }
-  
-    .images-conatiner h2,
-    .images-conatiner h3 {
-      font-size: 14px; /* Reduce font size */
-    }
-  
-    .btn-start {
-      font-size: 12px;
-      padding: 8px 24px; /* Adjust padding */
-    }
-  
-    .features-box h1 {
-      font-size: 16px; /* Reduce font size */
-    }
-  
-    .start-text {
-      font-size: 18px; /* Reduce font size */
-    }
-  
-    .btn-meet {
-      font-size: 14px;
-      padding: 10px 28px; /* Adjust padding */
-    }
-  
-    .wrapper h1 {
-      font-size: 20px;
-      padding-top: 16px; /* Reduce top padding */
-      padding-bottom: 8px; /* Reduce bottom padding */
-    }
-  
-    .wrapper .carousel .card1 h2 {
-      font-size: 18px;
-      margin: 15px 0 8px;
-    }
+  50% { 
+      transform: translateX(42px) translateY(42px) rotate(-179deg);
+      -webkit-transform: translateX(42px) translateY(42px) rotate(-179deg);
   }
-  
+  50.1% { 
+      transform: translateX(42px) translateY(42px) rotate(-180deg);
+      -webkit-transform: translateX(42px) translateY(42px) rotate(-180deg);
+  }
+  75% { 
+      transform: translateX(0px) translateY(42px) rotate(-270deg) scale(0.5);
+      -webkit-transform: translateX(0px) translateY(42px) rotate(-270deg) scale(0.5);
+  }
+  100% { 
+      transform: rotate(-360deg);
+      -webkit-transform: rotate(-360deg);
+  }
+}
+

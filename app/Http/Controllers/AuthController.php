@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\SignInRequest;
+use App\Http\Requests\SignUpRequest;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\WelcomeMessage; 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
@@ -19,12 +23,9 @@ class AuthController extends Controller
     {
         return view('auth.SignUp');
     }
-    public function signinPost(Request $request)
+    public function signinPost(SignInRequest $request)
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+        $credentials = $request->validated();
         if (Auth::guard('admin')->attempt($credentials)) {
             // Admin authentication logic
             $user = Auth::guard('admin')->user();
@@ -72,15 +73,17 @@ class AuthController extends Controller
         }
         
     }
-    function signupPost(Request $request){
-        $this->validatePatient($request);
-        $data['name'] = $request->name;
-        $data['email'] = $request->email;
-        $data['password'] = Hash::make($request->password);
+    function signupPost(SignUpRequest $request){
+        $data = $request->validated();
+        $data['password'] = Hash::make($data['password']);
         $user = Patient::create($data);
-      
-           if(!$user)
-        return redirect(route('signup'))->with("error", "sign up failed, try again");
+
+        if(!$user) {
+            return redirect(route('signup'))->with("error", "sign up failed, try again");
+        }
+
+        // Queue welcome email
+        Mail::to($user->email)->queue(new WelcomeMessage($user));
         return redirect(route('signin'))->with("success", "Registration success, sign in to access the");
     }
        
@@ -96,11 +99,9 @@ class AuthController extends Controller
     {
         return $this->validate($request, [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:experts|max:255',
+            'email' => 'required|email|unique:patients|max:255',
             'password' => 'required|string|min:8|confirmed',
             'password_confirmation' => 'required|string|min:8',
-           
-            
         ]);
     }
 }

@@ -70,7 +70,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Asia/Kuwait',
 
     /*
     |--------------------------------------------------------------------------
@@ -161,6 +161,7 @@ return [
          */
         Srmklive\Paypal\Providers\PaypalServiceProvider::class,
         Laravel\Socialite\SocialiteServiceProvider::class,
+        Jubaer\Zoom\ZoomServiceProvider::class,
 
         /*
          * Application Service Providers...
@@ -187,6 +188,7 @@ return [
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example' => App\Facades\Example::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
+        'Zoom' => Jubaer\Zoom\Facades\Zoom::class,
     ])->toArray(),
 
 ];

@@ -2,91 +2,104 @@
 @section('title', 'About us')
 
 @section('cssfile')
-<link rel="stylesheet" href="css1/about.css">
-    <link rel="stylesheet" href="/css1/footer.css">
-    <link href="https://fonts.googleapis.com/css?family=Tajawal:200,300,regular,500,700,800,900" rel="stylesheet" />
-    @endsection  
+    <link rel="stylesheet" href="{{ asset('css/pages/about.css') }}">
+@endsection
 
-
+@section('jsfile')
+    {{-- After sending (or a validation error), bring the form back into view --}}
+    <script>
+        (function () {
+            var flag = document.querySelector('.ab-form .notice, .ab-form .error');
+            if (!flag) return;
+            var target = document.getElementById('contact');
+            requestAnimationFrame(function () {
+                if (window.lenis) window.lenis.scrollTo(target, { immediate: true, offset: -80 });
+                else target.scrollIntoView();
+                var bad = document.querySelector('.ab-form [aria-invalid="true"]');
+                if (bad) bad.focus({ preventScroll: true });
+            });
+        })();
+    </script>
+@endsection
 
 @section('content')
 
-
-    <!-- end of navigation bar -->
-
-    <div class="about-us">
-        <div class="container">
-            <div class="row-col-3">
-                <div class="ok">
-                    <h2>About Us</h2>
-                    <h3>Discover Our Teams Story</h3>
-                    <p>Welcome to AMAN
-                        The premier online therapy platform dedicated to providing mental health services to Arabic speakers.
-                        We recognize that in the Syrian Arab Republic, mental health has been overlooked and many individuals
-                         are unable to access the care they need. Studies show that at least one in three people in Syria deal with 
-                        mental health challenges, but have been unable to seek help due to remoteness, inaccessibility, or fear of being cast out.
-                        
-                        Our mission is to bridge this gap and connect people to qualified, bilingual therapists in a convenient, confidential, and culturally
-                        sensitive manner. Our team speaks your language and understands your culture, having lived in Syria our entire lives. 
-                        We are passionate about making a difference in our community and strive to provide a safe and supportive environment for
-                        those seeking mental health support.
-                        
-                        Whether you are seeking help or interested in joining our team of therapists, AMAN is the right destination for you.</p>
-                    </div>
-                    <div class="banner">
-                        <img src="/images/handi.jpg">
-                    </div>
-                
-            </div>
+    {{-- Our story --}}
+    <section class="am-container ab-story">
+        <div class="ab-story__text">
+            <h1>About us</h1>
+            <p class="ab-story__sub">Discover our team's story</p>
+            <p>Welcome to Aman, an online therapy platform dedicated to providing mental health services to Arabic speakers.</p>
+            <p>In the Syrian Arab Republic, mental health has long been overlooked, and many people are unable to access the care they need because of distance, cost, or fear of being judged.</p>
+            <aside class="ab-stat" aria-label="Mental health in Syria">
+                <p class="ab-stat__num">1 in 3</p>
+                <p class="ab-stat__text">people in Syria deal with mental health challenges, according to studies. Most have never been able to seek help.</p>
+            </aside>
+            <p>Our mission is to close this gap by connecting people with qualified, bilingual therapists in a way that is convenient, confidential and culturally sensitive. Our team speaks your language and understands your culture, because we have lived in Syria our entire lives.</p>
         </div>
-    </div>
-    <div class="wrap">
-        <div class="text-content">
-        <h2>Why Therapy ?</h2>
-        <p>Therapy provides individuals with an opportunity  to take control of their lives, heal from past traumas, receive support,
-                 and>foster personal growth.
-                    It has the potential to enable us to reach our full potential and become the best possible versions of ourselves.</p>
-                    <br>
-                    <p>therapy leverages psychology to create practical solutions for societal and personal issues,
-                        while also facilitating ongoing learning about oneself and others.
-                        Aman aims to not only assist individuals, but also promote greater public
-                        awareness and appreciation of psychology as a professional discipline.
-                        
-                        </p>
+        <figure class="ab-story__photo">
+            <img src="{{ asset('images/handi.jpg') }}" alt="A therapist holding a patient's hands for encouragement" width="508" height="338">
+        </figure>
+    </section>
+
+    {{-- Why therapy --}}
+    <section class="ab-why" aria-labelledby="why-therapy-title">
+        <div class="am-container ab-why__grid">
+            <div class="ab-why__text">
+                <h2 id="why-therapy-title">Why therapy?</h2>
+                <p>Therapy gives people the chance to take control of their lives, heal from past trauma, receive support and grow. It can help us reach our full potential and become the best version of ourselves.</p>
+                <p>Therapy uses psychology to find practical solutions to personal and social problems, and to keep learning about ourselves and others. Aman also aims to raise public awareness and appreciation of psychology as a profession.</p>
             </div>
-            <div class="clarit">
-                <img class="img1" src="/images/mntal clarity.png" alt="">
+            <ul class="ab-why__cards">
+                <li><img src="{{ asset('images/mntal clarity.png') }}" alt="Behavioral adjustment" width="177" height="223" loading="lazy"></li>
+                <li><img src="{{ asset('images/mntal clarity2.png') }}" alt="Mental clarity" width="177" height="223" loading="lazy"></li>
+                <li><img src="{{ asset('images/mntal clarity3.png') }}" alt="Emotional healing" width="177" height="223" loading="lazy"></li>
+            </ul>
+        </div>
+    </section>
+
+    {{-- Join / work with us --}}
+    <section class="am-container ab-join">
+        <p>Whether you are looking for support or would like to join our team of therapists, Aman is the right place for you.</p>
+        <a class="btn btn-primary" href="{{ url('Therapists') }}">Meet the therapists</a>
+    </section>
+
+    {{-- Contact (same form and route as before) --}}
+    <section class="ab-contact" id="contact" aria-labelledby="contact-title">
+        <div class="am-container ab-contact__grid">
+            <div class="ab-contact__intro">
+                <h2 id="contact-title">Contact us</h2>
+                <p>Questions about Aman, a session, or joining our team? Send us a message and we will reply by email.</p>
+                <p class="muted"><i class="ph ph-lock-simple" aria-hidden="true"></i> Please don't share medical details in this form.</p>
             </div>
-            <div class="clarit">
-                <img class="img2" src="/images/mntal clarity2.png" alt="">
-            </div>
-            <div class="img3" class="clarit">
-                <img src="/images/mntal clarity3.png" alt="">
-            </div>
 
+            <form class="card ab-form" action="{{ route('contactUs.sendEmail') }}#contact" method="post" novalidate>
+                @csrf
+                @if(session('message'))
+                    <p class="notice" role="status">{{ session('message') }}</p>
+                @endif
 
-    </div>
-   
-    <div class="contact-form">
-        <div class="container">
-            <h2>Contact Us</h2>
-            <!-- Your contact form HTML goes here -->
-            <form action="{{ route('contactUs.sendEmail') }}" method="post">
-    @csrf
-                <!-- Add your form fields here -->
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" autocomplete="name" required @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
+                    @error('name')<p class="error" id="name-error">Please enter your name.</p>@enderror
+                </div>
 
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" autocomplete="email" required @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                    @error('email')<p class="error" id="email-error">Please enter a valid email address.</p>@enderror
+                </div>
 
-                <label for="message">Message:</label>
-                <textarea id="message" name="message"></textarea>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required @error('message') aria-invalid="true" aria-describedby="message-error" @enderror>{{ old('message') }}</textarea>
+                    @error('message')<p class="error" id="message-error">Please write a message.</p>@enderror
+                </div>
 
-                <button type="submit">Submit</button>
+                <button class="btn btn-primary btn-block" type="submit">Send message</button>
             </form>
         </div>
-    </div>
-    @include('frontend.layouts.footer');
+    </section>
 
-    @endsection
+@endsection

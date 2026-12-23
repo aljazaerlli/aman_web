@@ -32,10 +32,10 @@
             </div>
             <ul class="flex">
                 <li>
-                    <a href="{{ url("#") }}">meet our experts</a>
+                    <a href="{{ url('Therapists') }}">meet our experts</a>
                 </li>
                 <li>
-                    <a href="{{ url("#") }}">check your symptoms</a>
+                    <a href="{{ url('https://w5grdmzq44q.typeform.com/to/e8p1bkiC#email=xxxxx&user_id=xxxxx') }}">check your symptoms</a>
                 </li>
                 <li class="dropdown">
                     <a href="{{ url("#") }}">More</a>
@@ -43,6 +43,9 @@
                     <div class="dropdown-content">
                         <a href="{{ url('faqs') }}">FAQs</a>
                         <a href="{{ url('aboutus') }}">About us</a>
+                        @auth('patient')
+                        <a href="{{ route('therapy-sessions.session') }}">Sessions</a>
+                        @endauth
                         <a href="{{ url("#") }}">Contact us</a>
                     </div>
                     </li>

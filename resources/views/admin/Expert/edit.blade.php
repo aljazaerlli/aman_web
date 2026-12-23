@@ -108,7 +108,7 @@
                                             <div class="form-row">
                                                 <div class="form-group col-md-6">
                                                     <label for="">Specialization</label>
-                                                    <input type="text" name="specialization" class="form-control @error('specialization') is-invalid @enderror" placeholder="specialization" value="{{$experts->specialization}}">
+                                                    <input type="text" name="specialization" class="form-control @error('specialization') is-invalid @enderror" placeholder="specialization" value="{{ implode(', ', $experts->specialization) }}">
                                                     @error('specialization')
                                                      <span class="invalid-feedback" role="alert">
                                                      <strong>{{ $message }}</strong>
@@ -119,6 +119,15 @@
                                                     <label for="">Speaks</label>
                                                     <input type="text" name="speaks" class="form-control @error('speaks') is-invalid @enderror" placeholder="speaks" value="{{$experts->speaks}}">
                                                     @error('speaks')
+                                                     <span class="invalid-feedback" role="alert">
+                                                     <strong>{{ $message }}</strong>
+                                                    </span>
+                                                        @enderror
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label for="">About me</label>
+                                                    <input type="text" name="about_me" class="form-control @error('about_me') is-invalid @enderror" placeholder="about_me" value="{{old('about_me')}}">
+                                                    @error('about_me')
                                                      <span class="invalid-feedback" role="alert">
                                                      <strong>{{ $message }}</strong>
                                                     </span>

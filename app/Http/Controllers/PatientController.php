@@ -33,7 +33,7 @@ class PatientController extends Controller
      */
     public function allTimeAppointment()
     {
-        $bookings = Booking::paginate(20);
+        $bookings = Booking::paginate(70);
         return view('admin.patient.index',compact('bookings'));
     }
     
@@ -55,7 +55,8 @@ class PatientController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $patients = Patient::find($id);
+        return view('admin.Patient.delete', compact('patients'));
     }
 
     /**
@@ -77,13 +78,26 @@ class PatientController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $patient = Patient::findOrFail($id);
+
+    // Delete associated payments
+    $patient->payments()->delete();
+
+    // Delete the patient
+    $patient->delete();
+
+    return redirect()->action([PatientController::class, 'patients'])->with('success', 'Patient and associated payments deleted successfully.');
     }
     public function session()
 {
     $bookings = auth()->user()->bookings;
     return view('therapy_session', compact('bookings'));
+}
+public function patients()
+{
+    $patients = Patient::get();
+    return view('admin.Patient.view', compact('patients'));
 }
 }

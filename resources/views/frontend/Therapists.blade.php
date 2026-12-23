@@ -1,180 +1,133 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('frontend.home.main_site')
+@section('title', 'Therapists')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css1/home/home.css">
-    <link rel="stylesheet" href="css1/experts.css">
-	<script src="{{ asset('/search.js') }}" defer></script>
+@section('cssfile')
+    <link rel="stylesheet" href="{{ asset('css/pages/therapists.css') }}">
+@endsection
 
-    <title>experts</title>
-</head>
+@php
+    $query = trim((string) request('q', ''));
+    // Every specialty across the listed experts, for the filter buttons.
+    $specialties = $experts
+        ->flatMap(fn ($e) => $e->specialization)
+        ->map(fn ($s) => mb_strtolower(trim($s)))
+        ->filter()->unique()->sort()->values();
+@endphp
 
-<body>
-    <div class="bar1">
+@section('jsfile')
+    {{-- Specialty filter: shows only the cards that list the chosen topic --}}
+    <script>
+        (function () {
+            var chips = document.querySelectorAll('.tp-chip');
+            var cards = document.querySelectorAll('.tp-card');
+            var count = document.getElementById('tp-count');
+            var empty = document.getElementById('tp-filter-empty');
+            if (!chips.length) return;
 
-        <div class="bar1_info">
-            <button class="BUTTON">Back</button>
-        </div>
-        <div class="logo_aman">
-            <img src="/images/ligo.png" alt="aman logo">
+            function apply(topic) {
+                var shown = 0;
+                cards.forEach(function (card) {
+                    var list = (card.dataset.specialties || '').split('|');
+                    var match = !topic || list.indexOf(topic) !== -1;
+                    card.hidden = !match;
+                    if (match) shown++;
+                });
+                chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.topic === topic ? 'true' : 'false'); });
+                count.textContent = shown + (shown === 1 ? ' therapist' : ' therapists');
+                empty.hidden = shown !== 0;
+            }
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () { apply(chip.dataset.topic); });
+            });
+        })();
+    </script>
+@endsection
 
-        </div>
+@section('content')
+<div class="am-container tp">
 
+    <header class="tp-head">
+        <h1>Talk to Arab therapists online, from anywhere, at any time.</h1>
+        <p class="lead">Our bilingual experts help with anxiety, depression, stress and burnout, panic attacks, addiction, trauma and more. Every conversation is 100% confidential and judgment-free.</p>
+    </header>
+
+    {{-- Search (server side, same ?q= as before) --}}
+    <form class="tp-search" action="{{ route('experts.list') }}" method="get" role="search">
+        <label class="visually-hidden" for="tp-q">Search therapists by name or condition</label>
+        <i class="ph ph-magnifying-glass tp-search__icon" aria-hidden="true"></i>
+        <input class="input tp-search__input" id="tp-q" name="q" type="search" value="{{ $query }}" placeholder="Search by name or condition">
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    @if($specialties->count() > 1)
+    <div class="tp-filters" role="group" aria-label="Filter by topic">
+        <button class="tp-chip" type="button" data-topic="" aria-pressed="true">All</button>
+        @foreach($specialties as $topic)
+            <button class="tp-chip" type="button" data-topic="{{ $topic }}" aria-pressed="false">{{ $topic }}</button>
+        @endforeach
     </div>
-    <br>
-    <div class="whole_wrapper">
-        <div class="header">
-            <h1>Talk to Arab therapists online from anywhere, at anytime.</h1>
-            <p>Our 20+ bilingual experts come from different backgrounds and experience levels, and can help you manage and
-                <br>overcome anxiety, depression, stress and burnout, panic attacks, social anxiety, addiction, trauma and PTSD, and many others. Regardless of who you choose to work with, your conversations are 100% confidential and judgement-free.</p>
-        </div>
-        <div class="group">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                <g>
-                    <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"></path>
-                </g>
-            </svg>
-			<form action="{{ route('experts.list') }}" method="get">
-            <input id="searchInput" name= 'q' placeholder="Search" type="search" class="input">
-			</form>
-			 <br>
-			 <div id="loader" class="loader"></div>
-	
-        </div>
-	
-        <br> 
-		@if($experts->count() > 0)
-		
-		@foreach($experts as $expert)
-        <div class="wrapper">
-			
-            <div class="warpper_avatar">
-                <img src="{{ asset($expert->image) }}" alt="{{ $expert->name }}" />
-            </div>
-            <div class="wrap-card">
-                <div class="first-line">
-                    <div class="exprt_name">{{ $expert->name }}</div>
-                    @if($expert->appointments->count() > 0)
-                    <a href="{{ route('create.appointment', ['expertId' => $expert->id]) }}" class="book_now">Book session</a> @else
-                    <span class="error">No appointment available</span> @endif
+    @endif
 
+    <div class="tp-status">
+        <p id="tp-count" aria-live="polite">{{ $experts->count() }} {{ $experts->count() === 1 ? 'therapist' : 'therapists' }}</p>
+        @if($query !== '')
+            <p>Results for “{{ $query }}” · <a href="{{ route('experts.list') }}">Clear search</a></p>
+        @endif
+    </div>
 
-                </div>
-                <div class="information">
-                    <div class="speaks">{{ $expert->speaks }}</div>
-                    <div class="rate">${{ $expert->rate }}</div>
-                    <div class="years_of_experience">{{ $expert->years_of_experience }} years of experience</div>
-                </div>
-
-                <div class="specialtize">
+    @if($experts->count())
+    <ul class="tp-grid">
+        @foreach($experts as $expert)
+        @php
+            $languages = collect(explode(',', (string) $expert->speaks))->map(fn ($l) => ucfirst(trim($l)))->filter()->implode(', ');
+            $topics = collect($expert->specialization)->map(fn ($s) => mb_strtolower(trim($s)))->implode('|');
+            $hasTimes = $expert->appointments->where('date', '>=', now()->toDateString())->count() > 0;
+        @endphp
+        <li class="card tp-card" data-specialties="{{ $topics }}">
+            <img class="tp-card__photo" src="{{ asset($expert->image) }}" alt="" loading="lazy">
+            <div class="tp-card__body">
+                <h2 class="tp-card__name">{{ $expert->name }}</h2>
+                <p class="tp-card__meta">
+                    <span><i class="ph ph-briefcase" aria-hidden="true"></i> {{ $expert->years_of_experience }} years of experience</span>
+                    @if($languages)<span><i class="ph ph-translate" aria-hidden="true"></i> {{ $languages }}</span>@endif
+                </p>
+                <div class="tp-card__tags">
                     @foreach($expert->specialization as $specialty)
-                    <div class="specs">{{ $specialty }}</div>
+                        <span class="tag">{{ $specialty }}</span>
                     @endforeach
                 </div>
-				
             </div>
-        </div>
+            <div class="tp-card__foot">
+                <div>
+                    <p class="tp-card__price">${{ rtrim(rtrim(number_format((float) $expert->rate, 2), '0'), '.') }} <span>per session</span></p>
+                    @if($hasTimes)
+                        <p class="tp-card__avail is-open"><i class="ph ph-calendar-check" aria-hidden="true"></i> Open times available</p>
+                    @else
+                        <p class="tp-card__avail"><i class="ph ph-calendar-x" aria-hidden="true"></i> No open times right now</p>
+                    @endif
+                </div>
+                <a class="btn {{ $hasTimes ? 'btn-primary' : 'btn-outline' }}" href="{{ route('create.appointment', ['expertId' => $expert->id]) }}">
+                    {{ $hasTimes ? 'Book a session' : 'View profile' }}<span class="visually-hidden"> with {{ $expert->name }}</span>
+                </a>
+            </div>
+        </li>
+        @endforeach
+    </ul>
 
-        <br> @endforeach
-		@else
-    <p>No results found.</p>
-@endif
-
-        <!-- <div class="wrapper">
-								<div class="warpper_avatar">
-									<img src="images/fahad.png" alt="expert fahad"/>
-								</div>
-								<div class="wrap-card">
-									<div class="first-line">
-										<div class="exprt_name">fahad alaiban</div>
-										<button class="book_now">Book session</button>
-									</div>
-									<div class="information">
-										<div class="speaks">Arabic , English</div>
-										<div class="rate">26$</div>
-										<div class="years_of_experience">3 years of experience</div>
-									</div>
-									<div class="specialtize">
-										<div class="specs">anxiety</div>
-										<div class="specs">depression</div>
-										<div class="specs">trauma</div>
-										<div class="specs">anger managment</div>
-									</div>
-								</div>
-							</div>
-							<div class="wrapper">
-								<div class="warpper_avatar">
-									<img src="images/fahad.png" alt="expert fahad"/>
-								</div>
-								<div class="wrap-card">
-									<div class="first-line">
-										<div class="exprt_name">fahad alaiban</div>
-										<button class="book_now">Book session</button>
-									</div>
-									<div class="information">
-										<div class="speaks">Arabic , English</div>
-										<div class="rate">26$</div>
-										<div class="years_of_experience">3 years of experience</div>
-									</div>
-									<div class="specialtize">
-										<div class="specs">anxiety</div>
-										<div class="specs">depression</div>
-										<div class="specs">trauma</div>
-										<div class="specs">anger managment</div>
-									</div>
-								</div>
-							</div>
-							<div class="wrapper">
-								<div class="warpper_avatar">
-									<img src="images/fahad.png" alt="expert fahad"/>
-								</div>
-								<div class="wrap-card">
-									<div class="first-line">
-										<div class="exprt_name">fahad alaiban</div>
-										<button class="book_now">Book session</button>
-									</div>
-									<div class="information">
-										<div class="speaks">Arabic , English</div>
-										<div class="rate">26$</div>
-										<div class="years_of_experience">3 years of experience</div>
-									</div>
-									<div class="specialtize">
-										<div class="specs">anxiety</div>
-										<div class="specs">depression</div>
-										<div class="specs">trauma</div>
-										<div class="specs">anger managment</div>
-									</div>
-								</div>
-							</div>
-							<div class="wrapper">
-								<div class="warpper_avatar">
-									<img src="images/fahad.png" alt="expert fahad"/>
-								</div>
-								<div class="wrap-card">
-									<div class="first-line">
-										<div class="exprt_name">mohammed shaban</div>
-										<button class="book_now">Book session</button>
-									</div>
-									<div class="information">
-										<div class="speaks">Arabic , English</div>
-										<div class="rate">26$</div>
-										<div class="years_of_experience">3 years of experience</div>
-									</div>
-									<div class="specialtize">
-										<div class="specs">anxiety</div>
-										<div class="specs">depression</div>
-										<div class="specs">cancer</div>
-										<div class="specs">couples</div>
-										<div class="specs">trauma</div>
-										<br>
-											<div class="specs">trauma</div>
-										</div>
-									</div>
-								</div>
-								-->
+    <div class="tp-empty" id="tp-filter-empty" hidden>
+        <i class="ph ph-users-three" aria-hidden="true"></i>
+        <h2>No therapists for this topic yet</h2>
+        <p>Choose another topic, or see everyone.</p>
+        <button class="btn btn-outline" type="button" onclick="document.querySelector('.tp-chip[data-topic=&quot;&quot;]').click()">Show all therapists</button>
     </div>
-</body>
+    @else
+    <div class="tp-empty">
+        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+        <h2>No therapists match “{{ $query }}”</h2>
+        <p>Try a different name or condition, for example anxiety or trauma.</p>
+        <a class="btn btn-outline" href="{{ route('experts.list') }}">Show all therapists</a>
+    </div>
+    @endif
 
-</html>
+</div>
+@endsection

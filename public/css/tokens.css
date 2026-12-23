@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Aman design tokens: one source for colours, type, space and shape.
+   Imported by aman.css (public site) and admin.css (dashboard).
+   ========================================================================== */
+
+:root {
+    /* Colour – the existing Aman green + cream */
+    --green:       #286155;
+    --green-dark:  #1d4a40;
+    --green-tint:  #e3eeea;
+    --sage:        #638181;
+    --sage-deep:   #577575;   /* sage for bands with white text (passes AA contrast) */
+    --brown:       #463e34;   /* the original Aman brown band */
+    --cream:       #f1f0ed;
+    --paper:       #fbfaf8;
+    --ink:         #1f2d29;
+    --muted:       #55645f;
+    --line:        #d8d5cd;
+    --accent:      #ffae00;   /* focus rings and tiny highlights only */
+    --danger:      #b3261e;
+
+    /* Type */
+    --font: 'Tajawal', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Space and shape */
+    --s1: .5rem;  --s2: 1rem;  --s3: 1.5rem;  --s4: 2.5rem;  --s5: 4rem;  --s6: 6rem;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --container: 1120px;
+    --shadow: 0 1px 2px rgba(31,45,41,.06), 0 4px 14px rgba(31,45,41,.07);
+}

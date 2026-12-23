@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Aman – Therapists page
+   Builds on /css/aman.css. Every class here starts with .tp-
+   ========================================================================== */
+
+.tp { padding-block: var(--s5) var(--s4); }
+
+.tp-head { max-width: 760px; margin-bottom: var(--s4); }
+.tp-head h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -.01em; }
+.tp-head .lead { margin: 0; }
+
+/* ---------- Search ---------- */
+.tp-search {
+    position: relative;
+    display: flex; gap: var(--s1);
+    max-width: 640px; margin-bottom: var(--s3);
+}
+.tp-search__icon {
+    position: absolute; inset-inline-start: .9rem; top: 50%; translate: 0 -50%;
+    font-size: 1.2rem; color: var(--muted); pointer-events: none;
+}
+.tp-search__input { padding-inline-start: 2.6rem; }
+
+/* ---------- Topic filter ---------- */
+.tp-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: var(--s3); }
+.tp-chip {
+    min-height: 40px; padding: .35rem 1rem;
+    border: 1.5px solid var(--line); border-radius: 999px;
+    background: var(--paper); color: var(--ink);
+    font: inherit; font-size: .98rem; font-weight: 500; text-transform: capitalize;
+    cursor: pointer; transition: background-color .2s, border-color .2s, color .2s;
+}
+.tp-chip:hover { border-color: var(--green); color: var(--green); }
+.tp-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.tp-chip:active { scale: .97; }
+
+/* ---------- Status line ---------- */
+.tp-status {
+    display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: baseline;
+    color: var(--muted); margin-bottom: var(--s2);
+}
+.tp-status p { margin: 0; }
+#tp-count { font-weight: 700; color: var(--ink); }
+
+/* ---------- Cards ---------- */
+.tp-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3);
+    list-style: none; margin: 0; padding: 0;
+}
+.tp-card {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    grid-template-areas: "photo body" "foot foot";
+    gap: var(--s2) var(--s3);
+    padding: var(--s3);
+    transition: border-color .25s, translate .35s cubic-bezier(.16, 1, .3, 1);
+}
+.tp-card:hover { border-color: var(--sage); translate: 0 -2px; }
+.tp-card[hidden] { display: none; }
+
+.tp-card__photo {
+    grid-area: photo;
+    width: 112px; height: 112px; object-fit: cover;
+    border-radius: var(--radius); background: var(--green-tint);
+}
+.tp-card__body { grid-area: body; min-width: 0; }
+.tp-card__name {
+    font-size: 1.35rem; margin-bottom: .35rem; text-transform: capitalize;
+}
+.tp-card__meta {
+    display: flex; flex-wrap: wrap; gap: .2rem var(--s2);
+    color: var(--muted); font-size: .98rem; margin-bottom: var(--s1);
+}
+.tp-card__meta span { display: inline-flex; align-items: center; gap: .35rem; }
+.tp-card__meta .ph { color: var(--green); }
+.tp-card__tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+.tp-card__foot {
+    grid-area: foot;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2);
+    padding-top: var(--s2); border-top: 1px solid var(--line);
+}
+.tp-card__price { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.tp-card__price span { font-size: .95rem; font-weight: 400; color: var(--muted); }
+.tp-card__avail { display: flex; align-items: center; gap: .35rem; margin: 0; font-size: .95rem; color: var(--muted); }
+.tp-card__avail.is-open { color: var(--green); font-weight: 500; }
+
+/* ---------- Empty states ---------- */
+.tp-empty {
+    max-width: 520px; margin: var(--s4) auto; text-align: center;
+    padding: var(--s4) var(--s3);
+    border: 1.5px dashed var(--line); border-radius: var(--radius);
+}
+.tp-empty .ph { font-size: 2.5rem; color: var(--green); }
+.tp-empty h2 { font-size: 1.35rem; margin: var(--s1) 0 .4rem; }
+.tp-empty p { color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .tp-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+    .tp { padding-top: var(--s4); }
+    .tp-search { flex-direction: column; }
+    .tp-search__icon { top: 22px; }
+    .tp-card { grid-template-columns: 72px 1fr; padding: var(--s2); gap: var(--s2); }
+    .tp-card__photo { width: 72px; height: 72px; }
+    .tp-card__foot .btn { width: 100%; }
+}
