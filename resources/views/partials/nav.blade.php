@@ -2,7 +2,7 @@
 <header class="site-header">
     <div class="am-container site-header__inner">
         <a class="brand" href="{{ url('/home') }}">
-            <img src="{{ asset('images/ligo.png') }}" alt="">
+            <img src="{{ asset('images/ligo-96.png') }}" alt="" width="38" height="45">
             <span>Aman</span>
         </a>
 

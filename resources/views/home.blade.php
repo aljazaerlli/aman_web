@@ -3,6 +3,9 @@
 
 @section('cssfile')
     <link rel="stylesheet" href="{{ asset('css/pages/home.css') }}">
+    {{-- Start loading the hero photo right away (smaller file on phones) --}}
+    <link rel="preload" as="image" href="{{ asset('images/idk-900.jpg') }}" media="(max-width: 760px)">
+    <link rel="preload" as="image" href="{{ asset('images/idk-1600.jpg') }}" media="(min-width: 761px)">
 @endsection
 
 @section('jsfile')

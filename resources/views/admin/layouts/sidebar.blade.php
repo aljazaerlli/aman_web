@@ -6,7 +6,7 @@
     <div class="app-sidebar colored">
         <div class="sidebar-header">
             <a class="header-brand adm-brand" href="{{ url('/dashboard') }}">
-                <img src="{{ asset('images/ligo.png') }}" alt="">
+                <img src="{{ asset('images/ligo-96.png') }}" alt="" width="30" height="35">
                 <span>Aman</span>
             </a>
             <button type="button" class="nav-toggle" aria-label="Collapse menu"><i data-toggle="expanded" class="ik ik-toggle-right toggle-icon"></i></button>

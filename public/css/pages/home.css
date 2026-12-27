@@ -15,7 +15,7 @@
     text-align: center;
     background:
         linear-gradient(rgba(20, 38, 34, .62), rgba(20, 38, 34, .72)),
-        url('/images/idk.jpg') center / cover no-repeat;
+        url('/images/idk-1600.jpg') center / cover no-repeat;
 }
 .home-hero__inner { max-width: 760px; }
 .home-hero__eyebrow {
@@ -120,6 +120,7 @@
     transition: background-color .25s;
 }
 .home-carousel__card a:hover { background: var(--green-tint); }
+.home-carousel__card a:active { scale: .98; }
 .home-carousel__img {
     display: grid; place-items: center;
     width: 148px; height: 148px; border-radius: 50%;
@@ -179,6 +180,11 @@
     .home-carousel__track { grid-auto-columns: 100%; }
 }
 @media (max-width: 760px) {
+    .home-hero {
+        background:
+            linear-gradient(rgba(20, 38, 34, .62), rgba(20, 38, 34, .72)),
+            url('/images/idk-900.jpg') center / cover no-repeat;
+    }
     .home-steps__list { grid-template-columns: 1fr; }
     .home-hero { min-height: auto; padding-block: var(--s5); }
     .home-hero__actions .btn { width: 100%; }

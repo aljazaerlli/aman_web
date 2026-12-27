@@ -10,9 +10,14 @@ class TrustProxies extends Middleware
     /**
      * The trusted proxies for this application.
      *
+     * Only proxies running on this same machine are trusted, e.g. the VS Code
+     * port-forwarding tunnel. It sends the public address in X-Forwarded-*
+     * headers; trusting it makes asset links use that https address instead
+     * of http://localhost. Requests from anywhere else can't spoof these headers.
+     *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    protected $proxies = ['127.0.0.1', '::1'];
 
     /**
      * The headers that should be used to detect proxies.
